@@ -1,0 +1,12 @@
+{
+  "appId": "com.sm64plus.webgl.revamped",
+  "appName": "SM64 Plus WebGL",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#07090f"
+  }
+}

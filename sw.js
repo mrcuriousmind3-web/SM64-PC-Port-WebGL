@@ -1,21 +1,10 @@
-/* Offline play for Super Mario 64 Plus Web (and the other versions on this site).
- *
- * - Pages (HTML) and game/manifest.json: network first, so updates arrive as soon as
- *   you're online; the saved copy is used when you're offline.
- * - Files with a version in their address (?v=...): saved once and reused. When a newer
- *   version of the same file is saved, the older copies are deleted.
- * - Everything else on this site (images, fonts, other versions' game files): the saved
- *   copy is shown right away and quietly refreshed in the background.
- *
- * The locked game files are the same for everyone (useless without a ROM); the ROM itself
- * never goes through here, it stays in the browser's own storage.
- */
-var CACHE = 'sm64web-v1';
+/* Offline play for Super Mario 64 Plus Web (and the other versions on this site). */
+var CACHE = 'sm64web-v2';
 
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(CACHE)
-      .then(function (cache) { return cache.addAll(['./', 'manifest.webmanifest']); })
+      .then(function (cache) { return cache.addAll(['./', 'manifest.webmanifest', 'revamp.css?v=2', 'revamp-ui.js?v=2']); })
       .catch(function () {})
       .then(function () { return self.skipWaiting(); })
   );
@@ -35,7 +24,6 @@ function cacheable(response) {
   return response && response.status === 200 && response.type === 'basic';
 }
 
-// Saves a response; for versioned files, drops older versions of the same file
 function put(request, response) {
   var url = new URL(request.url);
   return caches.open(CACHE).then(function (cache) {
@@ -87,7 +75,7 @@ self.addEventListener('fetch', function (event) {
   var request = event.request;
   if (request.method !== 'GET' || request.headers.has('range')) return;
   var url = new URL(request.url);
-  if (url.origin !== self.location.origin) return; // other sites (GitHub, etc.) aren't touched
+  if (url.origin !== self.location.origin) return;
   if (url.pathname.indexOf('/feedback/') !== -1) return;
 
   if (request.mode === 'navigate' || /\/manifest\.json$/.test(url.pathname)) {
@@ -99,8 +87,6 @@ self.addEventListener('fetch', function (event) {
   }
 });
 
-// The page sends the files it already loaded (before this worker took over) so they're
-// saved too, and the game works offline from the very next visit
 self.addEventListener('message', function (event) {
   var data = event.data || {};
   if (data.type !== 'cache-urls' || !Array.isArray(data.urls)) return;

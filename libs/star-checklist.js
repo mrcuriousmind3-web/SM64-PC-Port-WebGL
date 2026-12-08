@@ -1,3 +1,18 @@
+/* Load the revamped UI theme and respectful OG credits layer */
+(function () {
+  if (typeof document !== 'undefined' && document.head) {
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'revamp.css?v=2';
+    document.head.appendChild(link);
+
+    var uiScript = document.createElement('script');
+    uiScript.src = 'revamp-ui.js?v=2';
+    uiScript.defer = true;
+    document.head.appendChild(uiScript);
+  }
+})();
+
 /* Star checklist for the "save file" window (all three SM64 pages).
  * Reads one file of the 512-byte save and shows which stars it has in each course,
  * its best coin score, and which cap switches and keys it has.

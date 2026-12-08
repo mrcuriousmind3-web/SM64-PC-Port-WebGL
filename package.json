@@ -1,0 +1,59 @@
+{
+  "name": "sm64-plus-webgl-revamped",
+  "version": "1.0.0",
+  "description": "Revamped multi-platform wrapper for NotAn127's SM64-PC-Port-WebGL (Windows .exe, Linux AppImage/tar.gz, Android APK)",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win portable",
+    "dist:linux": "electron-builder --linux AppImage tar.gz"
+  },
+  "build": {
+    "appId": "com.sm64plus.webgl.revamped",
+    "productName": "SM64-Plus-WebGL",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "index.html",
+      "style.css",
+      "revamp.css",
+      "revamp-ui.js",
+      "manifest.webmanifest",
+      "sw.js",
+      "sm64_save_file.bin",
+      "game/**/*",
+      "libs/**/*",
+      "images/**/*",
+      "fonts/**/*",
+      "classic/**/*",
+      "Old Stuff/**/*"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "images/icons/icon-512.png",
+      "artifactName": "SM64-Plus-WebGL-Windows.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "tar.gz"
+      ],
+      "category": "Game",
+      "icon": "images/icons/icon-512.png",
+      "artifactName": "SM64-Plus-WebGL-Linux.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "credits": {
+    "originalWebPort": "NotAn127 (https://github.com/NotAn127/SM64-PC-Port-WebGL)",
+    "sm64Plus": "MorsGames (https://github.com/MorsGames/sm64plus)",
+    "decompilation": "n64decomp/sm64 & sm64-port"
+  }
+}
